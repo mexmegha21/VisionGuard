@@ -1,0 +1,44 @@
+# Python virtual environments
+venv/
+venv310/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables / secrets
+.env
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Virtual environment
+visionguard_env/
+
+# Datasets
+datasets/
+
+# Trained models
+models/
+
+# Generated outputs
+outputs/
+
+# Dataset image
+dc_vehicle_captions_000001_13WxIVNH.jpg
+
+# Generated results and uploaded test images
+static/results/
+static/uploads/

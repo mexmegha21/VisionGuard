@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VisionGuard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f8;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+form{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input[type=file]{
+    padding:10px;
+    font-size:15px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+    color:#444;
+}
+
+.section{
+    margin-top:35px;
+}
+
+.card{
+    background:#f8fafc;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.08);
+}
+
+.image{
+    width:100%;
+    max-width:600px;
+    border-radius:10px;
+    display:block;
+    margin:auto;
+}
+
+.caption{
+    font-size:18px;
+    line-height:1.8;
+    text-align:justify;
+}
+
+.high{
+    color:red;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.medium{
+    color:orange;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.low{
+    color:green;
+    font-size:30px;
+    font-weight:bold;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+}
+
+li{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:gray;
+}
+
+</style>
+
+<script>
+
+function showLoading(){
+    document.getElementById("loading").style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 VisionGuard</h1>
+
+<p class="subtitle">
+AI Powered Image Captioning, Road Segmentation and Hazard Detection
+</p>
+
+<form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+
+<input type="file" name="image" required>
+
+<button type="submit">
+
+Analyze Image
+
+</button>
+
+</form>
+
+<div id="loading" class="loading">
+
+<h3>⏳ Processing Image...</h3>
+
+<p>Please wait 20-40 seconds.</p>
+
+</div>
+
+{% if image %}
+
+<div class="section">
+
+<h2>📷 Uploaded Image</h2>
+
+<div class="card">
+
+<img src="{{ image }}" class="image">
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>📝 Generated Caption</h2>
+
+<div class="card">
+
+<p class="caption">
+
+{{ caption }}
+
+</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🛣 Road Segmentation</h2>
+
+<div class="card">
+
+<img src="{{ url_for('static', filename='results/overlay.png') }}" class="image">
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🚦 Risk Level</h2>
+
+<div class="card">
+
+{% if "HIGH" in risk %}
+
+<p class="high">🔴 HIGH</p>
+
+{% elif "MEDIUM" in risk %}
+
+<p class="medium">🟠 MEDIUM</p>
+
+{% elif "LOW" in risk %}
+
+<p class="low">🟢 LOW</p>
+
+{% else %}
+
+<p>{{ risk }}</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>⚠ Detected Hazards</h2>
+
+<div class="card">
+
+<ul>
+
+{% for line in risk.split('\n') %}
+
+{% if line.startswith('•') %}
+
+<li>{{ line[2:] }}</li>
+
+{% endif %}
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+{% endif %}
+
+<div class="footer">
+
+<hr><br>
+
+<h3>VisionGuard © 2026</h3>
+
+<p>
+
+Developed by
+
+<b>Megha C</b>
+
+&
+
+<b>Sharmila B</b>
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
