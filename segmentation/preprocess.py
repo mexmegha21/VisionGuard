@@ -1,42 +1,114 @@
+
 import os
+import cv2
+import numpy as np
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# =====================================================
+# Paths
+# =====================================================
 
-IMAGE_DIR = os.path.join(BASE_DIR, "datasets", "segmentation", "images")
-MASK_DIR = os.path.join(BASE_DIR, "datasets", "segmentation", "masks")
+BASE_DIR = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
 
-print("=" * 50)
-print("VisionGuard Segmentation Dataset")
-print("=" * 50)
+MASK_DIR = os.path.join(
+    BASE_DIR,
+    "datasets",
+    "segmentation",
+    "masks"
+)
 
-images = sorted([
-    f for f in os.listdir(IMAGE_DIR)
-    if f.lower().endswith((".jpg", ".png"))
-])
+BINARY_MASK_DIR = os.path.join(
+    BASE_DIR,
+    "datasets",
+    "segmentation",
+    "binary_masks"
+)
 
-masks = sorted([
+os.makedirs(BINARY_MASK_DIR, exist_ok=True)
+
+# =====================================================
+# Road color
+# =====================================================
+
+# RGB value representing ROAD in your dataset
+ROAD_COLOR = np.array([128, 64, 128])
+
+# =====================================================
+# Process masks
+# =====================================================
+
+print("=" * 60)
+print("VisionGuard - Binary Road Mask Generation")
+print("=" * 60)
+
+mask_files = sorted([
     f for f in os.listdir(MASK_DIR)
-    if f.lower().endswith((".jpg", ".png"))
+    if f.lower().endswith((".png", ".jpg", ".jpeg"))
 ])
 
-print(f"Images Found : {len(images)}")
-print(f"Masks Found  : {len(masks)}")
+print("Masks found:", len(mask_files))
+print()
 
-missing = []
+processed = 0
 
-for img in images:
-    if img not in masks:
-        missing.append(img)
+for mask_name in mask_files:
 
-if len(missing) == 0:
-    print("\n✅ All images have matching masks.")
-else:
-    print("\n❌ Missing Masks:")
-    for m in missing:
-        print(m)
+    mask_path = os.path.join(MASK_DIR, mask_name)
 
-print("\nSample Files:")
-for i in range(min(5, len(images))):
-    print(images[i])
+    # Read mask
+    mask = cv2.imread(mask_path)
 
-print("\n✅ Dataset Ready!")
+    if mask is None:
+        print("Could not read:", mask_name)
+        continue
+
+    # OpenCV reads BGR, convert to RGB
+    mask_rgb = cv2.cvtColor(
+        mask,
+        cv2.COLOR_BGR2RGB
+    )
+
+    # -------------------------------------------------
+    # Extract road only
+    # -------------------------------------------------
+
+    road_mask = np.all(
+        mask_rgb == ROAD_COLOR,
+        axis=2
+    )
+
+    # Convert:
+    # Road       -> 255
+    # Everything -> 0
+
+    binary_mask = np.zeros(
+        road_mask.shape,
+        dtype=np.uint8
+    )
+
+    binary_mask[road_mask] = 255
+
+    # -------------------------------------------------
+    # Save
+    # -------------------------------------------------
+
+    output_path = os.path.join(
+        BINARY_MASK_DIR,
+        mask_name
+    )
+
+    cv2.imwrite(
+        output_path,
+        binary_mask
+    )
+
+    processed += 1
+
+print()
+print("=" * 60)
+print("Processing Completed")
+print("=" * 60)
+print("Processed masks:", processed)
+print("Output folder:")
+print(BINARY_MASK_DIR)

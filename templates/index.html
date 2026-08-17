@@ -6,290 +6,600 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>VisionGuard</title>
+<title>VisionGuard | Road Safety AI</title>
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-body{
-    background:#eef3f8;
+body {
+    background: #eef3f8;
+    color: #0f172a;
 }
 
-.container{
-    width:90%;
-    max-width:1200px;
-    margin:30px auto;
-    background:white;
-    padding:35px;
-    border-radius:15px;
-    box-shadow:0 5px 20px rgba(0,0,0,.15);
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    background: #0f172a;
+    color: white;
+    padding: 25px;
+    text-align: center;
 }
 
-h1{
-    text-align:center;
-    color:#0f172a;
-    margin-bottom:10px;
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
 }
 
-.subtitle{
-    text-align:center;
-    color:#666;
-    margin-bottom:30px;
+.header p {
+    color: #cbd5e1;
+    font-size: 16px;
 }
 
-form{
-    text-align:center;
-    margin-bottom:20px;
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 30px auto;
 }
 
-input[type=file]{
-    padding:10px;
-    font-size:15px;
+
+/* ==============================
+   UPLOAD CARD
+============================== */
+
+.upload-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.10);
+    text-align: center;
 }
 
-button{
-    background:#2563eb;
-    color:white;
-    border:none;
-    padding:12px 30px;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
+.upload-card h2 {
+    margin-bottom: 10px;
 }
 
-button:hover{
-    background:#1d4ed8;
+.upload-card p {
+    color: #64748b;
+    margin-bottom: 20px;
 }
 
-.loading{
-    display:none;
-    text-align:center;
-    margin-top:20px;
-    color:#444;
+input[type=file] {
+    padding: 10px;
+    font-size: 15px;
+    margin-right: 10px;
 }
 
-.section{
-    margin-top:35px;
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
 }
 
-.card{
-    background:#f8fafc;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 0 10px rgba(0,0,0,.08);
+button:hover {
+    background: #1d4ed8;
 }
 
-.image{
-    width:100%;
-    max-width:600px;
-    border-radius:10px;
-    display:block;
-    margin:auto;
+
+/* ==============================
+   LOADING
+============================== */
+
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    color: #475569;
 }
 
-.caption{
-    font-size:18px;
-    line-height:1.8;
-    text-align:justify;
+.spinner {
+    margin: 15px auto;
+    width: 35px;
+    height: 35px;
+    border: 4px solid #dbeafe;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
 }
 
-.high{
-    color:red;
-    font-size:30px;
-    font-weight:bold;
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
-.medium{
-    color:orange;
-    font-size:30px;
-    font-weight:bold;
+
+/* ==============================
+   RESULTS GRID
+============================== */
+
+.results {
+    margin-top: 30px;
 }
 
-.low{
-    color:green;
-    font-size:30px;
-    font-weight:bold;
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
 }
 
-ul{
-    margin-left:25px;
-    margin-top:15px;
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.08);
 }
 
-li{
-    font-size:18px;
-    margin-bottom:8px;
+.card h2 {
+    margin-bottom: 15px;
 }
 
-.footer{
-    margin-top:40px;
-    text-align:center;
-    color:gray;
+
+/* ==============================
+   IMAGES
+============================== */
+
+.image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+
+/* ==============================
+   CAPTION
+============================== */
+
+.caption {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #334155;
+}
+
+
+/* ==============================
+   RISK
+============================== */
+
+.risk-card {
+    text-align: center;
+}
+
+.risk {
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.high {
+    color: #dc2626;
+}
+
+.medium {
+    color: #ea580c;
+}
+
+.low {
+    color: #16a34a;
+}
+
+.safe {
+    color: #16a34a;
+}
+
+
+/* ==============================
+   HAZARDS
+============================== */
+
+.hazards {
+    list-style: none;
+    padding: 0;
+}
+
+.hazards li {
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+/* ==============================
+   INFO BOX
+============================== */
+
+.info {
+    margin-top: 25px;
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.info strong {
+    color: #1e40af;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    margin-top: 40px;
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+}
+
+.footer hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    input[type=file] {
+        width: 100%;
+        margin-bottom: 15px;
+        margin-right: 0;
+    }
+
+    button {
+        width: 100%;
+    }
+
 }
 
 </style>
 
+
 <script>
 
-function showLoading(){
-    document.getElementById("loading").style.display="block";
+function showLoading() {
+
+    document.getElementById(
+        "loading"
+    ).style.display = "block";
+
 }
 
 </script>
 
 </head>
 
+
 <body>
+
+
+<!-- ==============================
+     HEADER
+============================== -->
+
+<div class="header">
+
+    <h1>🛡️ VisionGuard</h1>
+
+    <p>
+        AI-Powered Road Safety Analysis System
+    </p>
+
+</div>
+
 
 <div class="container">
 
-<h1>🚗 VisionGuard</h1>
 
-<p class="subtitle">
-AI Powered Image Captioning, Road Segmentation and Hazard Detection
-</p>
+<!-- ==============================
+     UPLOAD
+============================== -->
 
-<form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+<div class="upload-card">
 
-<input type="file" name="image" required>
+    <h2>Upload Road Image</h2>
 
-<button type="submit">
+    <p>
+        Upload an image to analyze road conditions,
+        objects and potential hazards.
+    </p>
 
-Analyze Image
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        onsubmit="showLoading()"
+    >
 
-</button>
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+            required
+        >
 
-</form>
+        <button type="submit">
+            🔍 Analyze Image
+        </button>
 
-<div id="loading" class="loading">
+    </form>
 
-<h3>⏳ Processing Image...</h3>
 
-<p>Please wait 20-40 seconds.</p>
+    <div
+        id="loading"
+        class="loading"
+    >
+
+        <div class="spinner"></div>
+
+        <h3>
+            VisionGuard is analyzing the image...
+        </h3>
+
+        <p>
+            Please wait while the AI models process the image.
+        </p>
+
+    </div>
 
 </div>
+
 
 {% if image %}
 
-<div class="section">
 
-<h2>📷 Uploaded Image</h2>
+<!-- ==============================
+     RESULTS
+============================== -->
 
-<div class="card">
+<div class="results">
 
-<img src="{{ image }}" class="image">
+    <div class="grid">
+
+
+        <!-- ==========================
+             ORIGINAL IMAGE
+        =========================== -->
+
+        <div class="card">
+
+            <h2>📷 Input Image</h2>
+
+            <img
+                src="{{ image }}"
+                class="image"
+                alt="Uploaded road image"
+            >
+
+        </div>
+
+
+        <!-- ==========================
+             SEGMENTATION
+        =========================== -->
+
+        <div class="card">
+
+            <h2>🛣️ Road Segmentation</h2>
+
+            {% if overlay %}
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='results/road_segmentation.png'
+                ) }}"
+                class="image"
+                alt="Road segmentation"
+            >
+
+            {% else %}
+
+            <p>
+                Segmentation visualization unavailable.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================
+             CAPTION
+        =========================== -->
+
+        <div class="card">
+
+            <h2>📝 AI Scene Description</h2>
+
+            <p class="caption">
+
+                {% if caption %}
+
+                    {{ caption }}
+
+                {% else %}
+
+                    No caption generated.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- ==========================
+             RISK LEVEL
+        =========================== -->
+
+        <div class="card risk-card">
+
+            <h2>🚦 Risk Assessment</h2>
+
+
+            {% if risk == "HIGH" %}
+
+                <p class="risk high">
+                    🔴 HIGH
+                </p>
+
+            {% elif risk == "MEDIUM" %}
+
+                <p class="risk medium">
+                    🟠 MEDIUM
+                </p>
+
+            {% elif risk == "LOW" %}
+
+                <p class="risk low">
+                    🟢 LOW
+                </p>
+
+            {% elif risk == "SAFE" %}
+
+                <p class="risk safe">
+                    🟢 SAFE
+                </p>
+
+            {% else %}
+
+                <p class="risk">
+                    {{ risk }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================
+             HAZARDS
+        =========================== -->
+
+        <div class="card">
+
+            <h2>⚠️ Detected Hazards</h2>
+
+
+            {% if hazards %}
+
+            <ul class="hazards">
+
+                {% for hazard in hazards %}
+
+                <li>
+                    ⚠️ {{ hazard }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>
+                ✅ No hazards detected.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================
+             SYSTEM INFORMATION
+        =========================== -->
+
+        <div class="card">
+
+            <h2>🤖 AI Pipeline</h2>
+
+            <div class="info">
+
+                <strong>VisionGuard Analysis</strong>
+
+                <p style="margin-top:10px; line-height:1.7;">
+
+                    ✓ Road Segmentation<br>
+                    ✓ Image Captioning<br>
+                    ✓ YOLO Object Detection<br>
+                    ✓ Spatial Road Analysis<br>
+                    ✓ Hazard Detection<br>
+                    ✓ Risk Assessment
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
-</div>
-
-<div class="section">
-
-<h2>📝 Generated Caption</h2>
-
-<div class="card">
-
-<p class="caption">
-
-{{ caption }}
-
-</p>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>🛣 Road Segmentation</h2>
-
-<div class="card">
-
-<img src="{{ url_for('static', filename='results/overlay.png') }}" class="image">
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>🚦 Risk Level</h2>
-
-<div class="card">
-
-{% if "HIGH" in risk %}
-
-<p class="high">🔴 HIGH</p>
-
-{% elif "MEDIUM" in risk %}
-
-<p class="medium">🟠 MEDIUM</p>
-
-{% elif "LOW" in risk %}
-
-<p class="low">🟢 LOW</p>
-
-{% else %}
-
-<p>{{ risk }}</p>
 
 {% endif %}
 
-</div>
 
-</div>
-
-<div class="section">
-
-<h2>⚠ Detected Hazards</h2>
-
-<div class="card">
-
-<ul>
-
-{% for line in risk.split('\n') %}
-
-{% if line.startswith('•') %}
-
-<li>{{ line[2:] }}</li>
-
-{% endif %}
-
-{% endfor %}
-
-</ul>
-
-</div>
-
-</div>
-
-{% endif %}
+<!-- ==============================
+     FOOTER
+============================== -->
 
 <div class="footer">
 
-<hr><br>
+    <hr>
 
-<h3>VisionGuard © 2026</h3>
+    <h3>
+        VisionGuard © 2026
+    </h3>
 
-<p>
+    <p style="margin-top:8px;">
 
-Developed by
+        Developed by
+        <b>Megha C</b>
+        &
+        <b>Sharmila B</b>
 
-<b>Megha C</b>
+    </p>
 
-&
+    <p style="margin-top:8px;">
 
-<b>Sharmila B</b>
+        AI & Data Science | Road Safety System
 
-</p>
+    </p>
 
 </div>
+
 
 </div>
 

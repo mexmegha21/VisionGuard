@@ -42,3 +42,5 @@ dc_vehicle_captions_000001_13WxIVNH.jpg
 # Generated results and uploaded test images
 static/results/
 static/uploads/
+runs/
+yolo11n.pt
